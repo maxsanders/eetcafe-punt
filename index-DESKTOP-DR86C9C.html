@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Eetcafé Punt</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header__inner container">
+      <div class="logo">
+        <!-- Vervang pad naar jouw logo -->
+        <img src="assets/logo.svg" alt="Eetcafé Punt" />
+        <strong>Eetcafé Punt</strong>
+      </div>
+      <nav class="tabs" aria-label="Hoofdmenu">
+        <a class="tab is-active" href="#kaart">Kaart</a>
+        <a class="tab" href="#events">Events</a>
+        <a class="tab" href="#reserveren">Reserveren</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Banner 1 -->
+  <section class="banner" style="background-image:url('assets/Voorkant.jpg')">
+    <div class="banner__overlay">
+      <h2>Welkom bij Eetcafé Punt</h2>
+    </div>
+  </section>
+
+  <!-- KAART -->
+  <section class="container" id="kaart">
+    <h2>Onze kaart</h2>
+    <div class="tabs mt-3" id="menuTabs">
+      <button class="tab is-active" data-cat="alles" type="button">Alles</button>
+      <button class="tab" data-cat="lunch" type="button">Lunch</button>
+      <button class="tab" data-cat="voor" type="button">Voorgerechten</button>
+      <button class="tab" data-cat="hoofd" type="button">Hoofdgerechten</button>
+      <button class="tab" data-cat="na" type="button">Nagerechten</button>
+      <button class="tab" data-cat="borrel" type="button">Borrel</button>
+      <button class="tab" data-cat="drank" type="button">Drank</button>
+    </div>
+    <div id="menuGrid" class="menu-grid mt-3">
+      <!-- Voorbeelditems; vervangen met echte data of JS -->
+      <article class="dish" data-cat="lunch">
+        <img src="assets/dishes/club.jpg" alt="Club sandwich" />
+        <div>
+          <div class="title">Club sandwich</div>
+          <div class="desc">Kip, spek, tomaat, mayo, vers afgebakken.</div>
+        </div>
+        <div class="price">€9,50</div>
+      </article>
+      <article class="dish" data-cat="hoofd">
+        <img src="assets/dishes/steak.jpg" alt="Biefstuk Punt" />
+        <div>
+          <div class="title">Biefstuk Punt</div>
+          <div class="desc">Mals, kruidenboter, jus, friet & salade.</div>
+        </div>
+        <div class="price">€21,50</div>
+      </article>
+      <article class="dish" data-cat="borrel">
+        <img src="assets/dishes/bitterballen.jpg" alt="Bitterballen" />
+        <div>
+          <div class="title">Bitterballen (8)</div>
+          <div class="desc">Mosterd | perfect bij de borrel.</div>
+        </div>
+        <div class="price">€6,50</div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Banner 2 -->
+  <section class="banner" style="background-image:url('assets/banner-biljart.jpg')">
+    <div class="banner__overlay">
+      <h2>Feestzaal & Biljarts</h2>
+    </div>
+  </section>
+
+  <!-- EVENTS -->
+  <section class="container" id="events">
+    <h2>Events</h2>
+    <div class="cards mt-3" id="eventsGrid">
+      <!-- Voorbeeldcards -->
+      <article class="card">
+        <img class="card__media" src="assets/events/live-music.jpg" alt="Live muziek" />
+        <div class="card__body">
+          <div class="pill">Zaterdag</div>
+          <h3 class="mt-2">Live Muziek in de Zaal</h3>
+          <p>Vanaf 21:00 • Gratis entree • Gezelligheid gegarandeerd.</p>
+        </div>
+      </article>
+      <article class="card">
+        <img class="card__media" src="assets/events/f1.jpg" alt="F1 Kijkavond" />
+        <div class="card__body">
+          <div class="pill">Zondag</div>
+          <h3 class="mt-2">F1 Kijkavond</h3>
+          <p>Grote schermen, hapjes & biertjes. Reserveren aanbevolen.</p>
+        </div>
+      </article>
+      <article class="card">
+        <img class="card__media" src="assets/events/pubquiz.jpg" alt="Pubquiz" />
+        <div class="card__body">
+          <div class="pill">Donderdag</div>
+          <h3 class="mt-2">Pubquiz</h3>
+          <p>Teams van 2–6 personen • Prijzen voor de winnaars.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Banner 3 -->
+  <section class="banner" style="background-image:url('assets/banner-bnb.jpg')">
+    <div class="banner__overlay">
+      <h2>Overnachten in onze B&B</h2>
+    </div>
+  </section>
+
+  <!-- RESERVEREN -->
+  <section class="container" id="reserveren">
+    <div class="split">
+      <div>
+        <h2>Reserveer</h2>
+        <form id="resForm" class="form mt-3">
+          <div class="split" style="grid-template-columns:1fr 1fr">
+            <label>Naam
+              <input class="input" name="name" required />
+            </label>
+            <label>E-mail
+              <input class="input" type="email" name="email" required />
+            </label>
+          </div>
+
+          <div class="split" style="grid-template-columns:1fr 1fr">
+            <label>Datum
+              <input class="input" type="date" id="date" name="date" value="2025-11-04" required />
+            </label>
+            <label>Personen
+              <select class="input" name="people" required>
+                <option value="" selected>Kies…</option>
+                <option>2</option>
+                <option>3</option>
+                <option>4</option>
+                <option>5</option>
+                <option>6</option>
+                <option>7+</option>
+              </select>
+            </label>
+          </div>
+
+          <div>
+            <div class="tabs" role="tablist" aria-label="Sessie">
+              <button type="button" class="tab is-active" id="tabLunch" data-session="lunch" aria-selected="true">Lunch</button>
+              <button type="button" class="tab" id="tabDiner" data-session="diner" aria-selected="false">Diner</button>
+            </div>
+            <small class="muted">Lunch: vanaf 12:00. Diner: 16:30–21:00. Blokken van 15 min.</small>
+          </div>
+
+          <div>
+            <label class="mt-2">Kies een tijd</label>
+            <div id="slots" class="slots mt-2" aria-live="polite"></div>
+            <input type="hidden" name="time" id="time" required />
+            <p class="muted" id="timeHelp"></p>
+          </div>
+
+          <label>Telefoon (optioneel)
+            <input class="input" name="phone" />
+          </label>
+
+          <label>Opmerking
+            <textarea class="input" name="note" rows="3"></textarea>
+          </label>
+
+          <button class="btn btn--primary" type="submit">Verstuur reservering</button>
+          <p class="muted" id="resHelp">We reageren meestal binnen enkele uren.</p>
+        </form>
+      </div>
+
+      <div>
+        <h2>Openingstijden</h2>
+        <div class="hours mt-3">
+          <table>
+            <tbody>
+              <tr><th>Maandag</th><td>12:00 – 23:00</td></tr>
+              <tr><th>Dinsdag</th><td>12:00 – 23:00</td></tr>
+              <tr><th>Woensdag</th><td class="closed">Gesloten</td></tr>
+              <tr><th>Donderdag</th><td>10:00 – 23:00</td></tr>
+              <tr><th>Vrijdag</th><td>12:00 – 02:00</td></tr>
+              <tr><th>Zaterdag</th><td>12:00 – 02:00</td></tr>
+              <tr><th>Zondag</th><td>12:00 – 23:00</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="container footer">
+    <div class="footer__inner">
+      <div>Eetcafé Punt • Langeweg 2, 2371 EG Roelofarendsveen</div>
+      <div class="muted">© <span id="year"></span> – Gezellig sinds altijd</div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

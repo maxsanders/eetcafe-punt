@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="nl" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Events | Eetcafé Punt</title>
+  <meta name="description" content="Alle events en acties bij Eetcafé Punt – livemuziek, Formule 1 kijkavonden, pubquiz en meer." />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/style.css" />
+  <!-- GA4 (optioneel, vul ID in) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+  </script>
+</head>
+<body>
+  <a href="#main" class="sr-only">Direct naar inhoud</a>
+  <header>
+    <div class="container nav" role="navigation" aria-label="Hoofdmenu">
+      <a class="brand" href="index.html#home">
+        <img class="brand__img" src="assets/logo.svg" alt="Eetcafé Punt">
+      </a>
+      <nav class="menu" id="menu">
+        <a href="index.html#kaart">Kaart</a>
+        <a href="index.html#specials">Specials</a>
+        <a href="events.html">Events</a>
+        <a href="index.html#reserveren">Reserveren</a>
+        <a href="index.html#openingstijden">Openingstijden</a>
+        <a href="index.html#locatie">Locatie</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="menu">☰ Menu</button>
+    </div>
+  </header>
+
+  <main id="main" class="section container">
+    <h1>Events</h1>
+    <p class="section-lead">Bekijk hier al onze komende evenementen. Volg ons op socials voor last-minute updates.</p>
+    <div class="tabs" role="tablist" aria-label="Filter">
+      <button class="tab" role="tab" aria-selected="true" data-filter="alle">Alles</button>
+      <button class="tab" role="tab" aria-selected="false" data-filter="muziek">Muziek</button>
+      <button class="tab" role="tab" aria-selected="false" data-filter="quiz">Quiz</button>
+      <button class="tab" role="tab" aria-selected="false" data-filter="sport">Sport</button>
+      <span class="badge" id="eventsCount">0</span>
+    </div>
+    <div class="cards" id="eventsList"></div>
+  </main>
+
+  <footer>
+    <div class="container foot">
+      <p>© <span id="year"></span> Eetcafé Punt</p>
+      <div class="socials" aria-label="Social media">
+        <a href="#" aria-label="Instagram">📷</a>
+        <a href="#" aria-label="Facebook">👍</a>
+        <a href="#" aria-label="TikTok">🎵</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script src="js/events.js"></script>
+</body>
+</html>

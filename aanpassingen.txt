@@ -1,0 +1,15 @@
+Aanpassingen
+
+-Per uur kunnen er 25 personen eten.
+
+-Huisstijl maken
+
+-foto's toevoegen
+
+-Socials linken
+
+-Api's werkend maken (calender, analytics, F1, Voetbal)
+
+-Events aanmaken
+
+-Link naar booking

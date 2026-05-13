@@ -1,0 +1,14 @@
+.env
+*.env
+__pycache__/
+*.pyc
+node_modules/
+dist/
+build/
+.venv/
+venv/
+*.log
+*.sqlite
+credentials.json
+token.json
+refresh_token.txt

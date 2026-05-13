@@ -1,0 +1,120 @@
+/* Eetcafé Punt – Licht thema + banners */
+:root{
+  --bg:#f4efe7;
+  --surface:#fffaf5;
+  --surface-2:#fff6ec;
+  --text:#2c2a26;
+  --muted:#5a5853;
+  --border:rgba(44,42,38,.12);
+  --primary:#c23b22;
+  --primary-600:#a9331e;
+  --gold:#c9a34c;
+  --radius:14px;
+  --shadow:0 6px 20px rgba(0,0,0,.07);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:Montserrat, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, sans-serif;
+  color:var(--text);
+  background:radial-gradient(1200px 800px at 15% -10%, #fff7ee 0%, var(--bg) 40%, var(--bg) 100%);
+  line-height:1.6;
+}
+h1,h2,h3,h4{font-family:"Playfair Display", Georgia, serif; line-height:1.2; margin:0 0 .5em}
+h1{font-size:clamp(28px,4vw,48px)}
+h2{font-size:clamp(24px,3.2vw,36px)}
+h3{font-size:clamp(18px,2.4vw,24px)}
+p{margin:0 0 1em}
+a{color:var(--primary); text-decoration:none}
+a:hover{text-decoration:underline}
+
+.container{max-width:1150px;margin:auto;padding:28px}
+
+/* Header */
+.header{position:sticky;top:0;z-index:10;background:rgba(255,250,245,.8);backdrop-filter:saturate(140%) blur(8px); border-bottom:1px solid var(--border)}
+.header__inner{display:flex;gap:16px;align-items:center;justify-content:space-between; padding:10px 18px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo img{height:44px}
+.tabs{display:flex;gap:10px;flex-wrap:wrap}
+.tab{padding:8px 14px; border:1px solid var(--border); border-radius:999px; background:#fff; color:var(--text); box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}
+.tab:hover{background:var(--surface)}
+.tab.is-active{background:var(--primary); color:#fff; border-color:transparent}
+
+/* Banners */
+.banner{
+	position:relative;
+	width:100%;height:
+	min(50vw, 480px);
+	background-size:cover;
+	background-position: -10px;
+	margin:32px 0;
+	border-top:1px solid var(--border);
+	border-bottom:1px solid var(--border)
+}
+.banner__overlay{position:absolute;inset:0;background:linear-gradient(180deg, rgba(0,0,0,.25), rgba(0,0,0,.35));display:flex;align-items:center;justify-content:center;color:#fff;text-align:center}
+.banner__overlay h2{font-size:clamp(26px,4vw,46px);text-shadow:0 3px 10px rgba(0,0,0,.35)}
+
+/* Cards & grids */
+.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:900px){.menu-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.menu-grid{grid-template-columns:1fr}}
+
+.dish{display:grid; grid-template-columns:72px 1fr auto; gap:12px; align-items:center; border:1px solid var(--border); padding:14px; border-radius:var(--radius); background:var(--surface); box-shadow:var(--shadow)}
+.dish img{width:72px;height:72px;object-fit:cover;border-radius:10px}
+.dish .title{font-weight:700}
+.dish .desc{color:var(--muted); font-size:.95rem}
+.price{font-weight:800; color:var(--primary)}
+
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:900px){.cards{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.cards{grid-template-columns:1fr}}
+.card{border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; background:#fff; box-shadow:var(--shadow)}
+.card__media{aspect-ratio:16/9; object-fit:cover; width:100%; display:block}
+.card__body{padding:14px}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;background:#fff6ec;color:var(--muted);border:1px solid var(--border)}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;border:1px solid var(--border); background:#fff; color:var(--text); cursor:pointer; box-shadow:var(--shadow)}
+.btn:hover{background:var(--surface)}
+.btn--primary{background:var(--primary); color:#fff; border-color:transparent}
+.btn--primary:hover{background:var(--primary-600)}
+
+/* Layout helpers */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+@media(max-width:900px){.split{grid-template-columns:1fr}}
+
+/* Openingstijden */
+.hours table{width:100%;border-collapse:collapse; background:#fff; border:1px solid var(--border); border-radius:var(--radius); overflow:hidden}
+.hours th,.hours td{padding:12px;border-bottom:1px solid var(--border)}
+.hours tr:last-child th,.hours tr:last-child td{border-bottom:0}
+.hours th{text-align:left;color:var(--muted);font-weight:600}
+.hours td{font-weight:600}
+.hours .closed{color:#c23b22}
+
+/* Footer */
+.footer{margin-top:40px; border-top:1px solid var(--border); color:var(--muted)}
+.footer__inner{display:grid; gap:10px; padding:18px 0}
+
+/* Formulier & tijdslots */
+.form{display:grid; gap:12px}
+.input, select, textarea{width:100%; padding:12px 14px; border-radius:12px; border:1px solid var(--border); background:#fff; color:var(--text)}
+.input::placeholder{color:#9e9c97}
+.slots{display:flex;flex-wrap:wrap;gap:8px}
+.slot{padding:8px 12px;border:1px solid var(--border);border-radius:10px;background:#fff;cursor:pointer}
+.slot:hover{background:var(--surface)}
+.slot.is-selected{background:var(--primary); color:#fff; border-color:transparent}
+.slot.is-disabled{opacity:.45; pointer-events:none}
+
+/* Utilities */
+.center{text-align:center}
+.mt-2{margin-top:8px}.mt-3{margin-top:12px}.mt-4{margin-top:16px}.mt-6{margin-top:24px}
+
+/* Divider met goudaccent */
+.hr{height:1px;background:linear-gradient(90deg, transparent, rgba(201,163,76,.5), transparent); border:0; margin:22px 0}
+
+/* Slot capacity badge */
+.slot{position:relative}
+.slot .cap{display:block;font-size:.8rem;opacity:.75}
+.slot.is-disabled .cap{opacity:.55}

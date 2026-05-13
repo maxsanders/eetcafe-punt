@@ -1,0 +1,725 @@
+/* Eetcafé Punt – Licht thema + banners */
+:root{
+  --bg:#f4efe7;
+  --surface:#fffaf5;
+  --surface-2:#fff6ec;
+  --text:#2c2a26;
+  --muted:#5a5853;
+  --border:rgba(44,42,38,.12);
+  --primary:#c23b22;
+  --primary-600:#a9331e;
+  --gold:#c9a34c;
+  --radius:14px;
+  --shadow:0 6px 20px rgba(0,0,0,.07);
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:Montserrat, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, sans-serif;
+  color:var(--text);
+  background:radial-gradient(1200px 800px at 15% -10%, #fff7ee 0%, var(--bg) 40%, var(--bg) 100%);
+  line-height:1.6;
+}
+h1,h2,h3,h4{font-family:"Playfair Display", Georgia, serif; line-height:1.2; margin:0 0 .5em}
+h1{font-size:clamp(28px,4vw,48px)}
+h2{font-size:clamp(24px,3.2vw,36px)}
+h3{font-size:clamp(18px,2.4vw,24px)}
+p{margin:0 0 1em}
+a{color:var(--primary); text-decoration:none}
+a:hover{text-decoration:underline}
+
+.container{max-width:1150px;margin:auto;padding:28px}
+
+/* Header */
+/* --- Sticky navigatiebalk bovenaan --- */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Klein effect bij scroll (optioneel, iets donkerder) */
+header.scrolled {
+  background: rgba(255, 255, 255, 0.98);
+  box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+}
+
+.header__inner{display:flex;gap:16px;align-items:center;justify-content:space-between; padding:10px 18px}
+.logo{display:flex;align-items:center;gap:12px}
+.logo img{height:44px}
+.tabs{display:flex;gap:10px;flex-wrap:wrap}
+.tab{padding:8px 14px; border:1px solid var(--border); border-radius:999px; background:#fff; color:var(--text); box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}
+.tab:hover{background:var(--surface)}
+.tab.is-active{background:var(--primary); color:#fff; border-color:transparent}
+
+/* Banners */
+.banner{position:relative;width:100%;height:min(36vw,360px);background-size:cover;background-position:center top;margin:32px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.banner__overlay{position:absolute;inset:0;background:linear-gradient(180deg, rgba(0,0,0,.25), rgba(0,0,0,.35));display:flex;align-items:center;justify-content:center;color:#fff;text-align:center}
+.banner__overlay h2{font-size:clamp(26px,4vw,46px);text-shadow:0 3px 10px rgba(0,0,0,.35)}
+
+/* Cards & grids */
+.menu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:900px){.menu-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.menu-grid{grid-template-columns:1fr}}
+
+.dish{display:grid; grid-template-columns:72px 1fr auto; gap:12px; align-items:center; border:1px solid var(--border); padding:14px; border-radius:var(--radius); background:var(--surface); box-shadow:var(--shadow)}
+.dish img{width:72px;height:72px;object-fit:cover;border-radius:10px}
+.dish .title{font-weight:700}
+.dish .desc{color:var(--muted); font-size:.95rem}
+.price{font-weight:800; color:var(--primary)}
+
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:900px){.cards{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.cards{grid-template-columns:1fr}}
+.card{border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; background:#fff; box-shadow:var(--shadow)}
+.card__media{aspect-ratio:16/9; object-fit:cover; width:100%; display:block}
+.card__body{padding:14px}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;background:#fff6ec;color:var(--muted);border:1px solid var(--border)}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;border:1px solid var(--border); background:#fff; color:var(--text); cursor:pointer; box-shadow:var(--shadow)}
+.btn:hover{background:var(--surface)}
+.btn--primary{background:var(--primary); color:#fff; border-color:transparent}
+.btn--primary:hover{background:var(--primary-600)}
+
+/* Layout helpers */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+@media(max-width:900px){.split{grid-template-columns:1fr}}
+
+/* Openingstijden */
+.hours table{width:100%;border-collapse:collapse; background:#fff; border:1px solid var(--border); border-radius:var(--radius); overflow:hidden}
+.hours th,.hours td{padding:12px;border-bottom:1px solid var(--border)}
+.hours tr:last-child th,.hours tr:last-child td{border-bottom:0}
+.hours th{text-align:left;color:var(--muted);font-weight:600}
+.hours td{font-weight:600}
+.hours .closed{color:#c23b22}
+
+/* Footer */
+.footer{margin-top:40px; border-top:1px solid var(--border); color:var(--muted)}
+.footer__inner{display:grid; gap:10px; padding:18px 0}
+
+/* Formulier & tijdslots */
+.form{display:grid; gap:12px}
+.input, select, textarea{width:100%; padding:12px 14px; border-radius:12px; border:1px solid var(--border); background:#fff; color:var(--text)}
+.input::placeholder{color:#9e9c97}
+.slots{display:flex;flex-wrap:wrap;gap:8px}
+.slot{padding:8px 12px;border:1px solid var(--border);border-radius:10px;background:#fff;cursor:pointer}
+.slot:hover{background:var(--surface)}
+.slot.is-selected{background:var(--primary); color:#fff; border-color:transparent}
+.slot.is-disabled{opacity:.45; pointer-events:none}
+
+/* Utilities */
+.center{text-align:center}
+.mt-2{margin-top:8px}.mt-3{margin-top:12px}.mt-4{margin-top:16px}.mt-6{margin-top:24px}
+
+/* Divider met goudaccent */
+.hr{height:1px;background:linear-gradient(90deg, transparent, rgba(201,163,76,.5), transparent); border:0; margin:22px 0}
+
+/* Slot capacity badge */
+.slot{position:relative}
+.slot .cap{display:block;font-size:.8rem;opacity:.75}
+.slot.is-disabled .cap{opacity:.55}
+
+/* --- Kaart: compacte, stabiele kaarten --- */
+.menu-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(260px,1fr));
+  gap:16px;
+}
+
+/* Flex i.p.v. grid -> werkt goed mét en zonder img */
+.dish{
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+  padding:14px;
+  border:1px solid rgba(0,0,0,.08);
+  background:#fff;          /* of var(--bg-2) als je thema gebruikt */
+  border-radius:12px;
+}
+
+/* Optionele schaduw/achtergrond kun je laten zoals je had */
+.dish img{
+  width:72px;
+  height:72px;
+  object-fit:cover;
+  border-radius:10px;
+  flex:0 0 72px;
+}
+
+.dish .info{
+  flex:1 1 auto;
+  min-width:0;              /* voorkomt rare wraps */
+}
+
+.dish .title{
+  font-weight:700;
+  line-height:1.2;
+  margin:0 0 4px;
+}
+
+.dish .desc{
+  color:#6b7280;            /* of var(--muted) */
+  font-size:.95rem;
+  margin:0;
+}
+
+/* Prijs altijd rechts, niet in de tekst */
+.dish .price{
+  margin-left:auto;
+  font-weight:800;
+  white-space:nowrap;       /* nooit afbreken */
+  align-self:center;
+}
+
+/* Als er geen img is: kaartje netjes uitlijnen */
+.dish:not(:has(img)){
+  padding-left:16px;
+}
+
+/* Header altijd zichtbaar (fixed) */
+:root { --header-h: 72px; }          /* desktop-hoogte (we zetten 'm zo nog dynamisch) */
+header{
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 2000;
+  background: rgba(255,255,255,.95);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid rgba(0,0,0,.06);
+  box-shadow: 0 2px 8px rgba(0,0,0,.05);
+  transition: background .3s ease, box-shadow .3s ease;
+}
+body{ padding-top: var(--header-h); } /* ruimte voor vaste header */
+
+/* Ankers/scrollen: laat secties niet onder de header verdwijnen */
+html { scroll-padding-top: var(--header-h); }
+section { scroll-margin-top: var(--header-h); }
+
+/* optioneel: kleine schaduw bij scroll */
+header.scrolled{
+  background: rgba(255,255,255,.98);
+  box-shadow: 0 3px 12px rgba(0,0,0,.08);
+}
+
+/* Booking-knop */
+.bnb-booking {
+  margin-top: 25px;
+  display: flex;
+  justify-content: center;
+}
+
+.bnb-booking-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(135deg, #1b73e8, #164db3);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 14px 26px;
+  border-radius: 12px;
+  font-size: 1.05rem;
+  transition: all 0.25s ease;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
+}
+
+.bnb-booking-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+  background: linear-gradient(135deg, #1b73e8, #0e3c8e);
+}
+
+.booking-icon {
+  width: 26px;
+  height: 26px;
+  filter: brightness(0) invert(1);
+}
+/* B&B Fotoslider */
+.bnb-slider {
+  position: relative;
+  width: min(1000px, 92vw);
+  margin: 18px auto 28px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #111;
+  box-shadow: 0 8px 24px rgba(0,0,0,.18);
+}
+
+.bnb-slides {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 100%;
+  transition: transform .45s ease-in-out;
+}
+
+.bnb-slide {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #000;
+}
+
+.bnb-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  opacity: 0;
+  transition: opacity .3s ease;
+}
+
+.bnb-slide.is-loaded img {
+  opacity: 1;
+}
+
+/* Buttons */
+.bnb-slide-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  border: 0;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: rgba(255,255,255,.14);
+  color: #fff;
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  backdrop-filter: blur(4px);
+}
+
+.bnb-slide-btn:hover { background: rgba(255,255,255,.22); }
+.bnb-slide-btn.prev { left: 12px; }
+.bnb-slide-btn.next { right: 12px; }
+
+/* Dots */
+.bnb-dots {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  z-index: 2;
+}
+
+.bnb-dots button {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  border: 0;
+  background: rgba(255,255,255,.5);
+  cursor: pointer;
+}
+
+.bnb-dots button.is-active {
+  background: #fff;
+  transform: scale(1.2);
+}
+
+@media (max-width: 630px) {
+  .bnb-slide-btn { width: 40px; height: 40px; font-size: 22px; }
+}
+/* ===== Hero Banner ===== */
+.hero-section {
+  position: relative;
+  height: 100vh; /* vult hele schermhoogte */
+  background: url("../assets/Voorkant.jpg") center center / cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #fff;
+  overflow: hidden;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45); /* donkere waas */
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 800px;
+  padding: 0 20px;
+}
+
+.hero-section h1 {
+  font-size: clamp(2rem, 1.2rem + 2vw, 3rem);
+  font-weight: 700;
+  margin-bottom: 1rem;
+  text-shadow: 0 3px 10px rgba(0, 0, 0, 0.4);
+}
+
+.hero-text {
+  font-size: 1.15rem;
+  line-height: 1.6;
+  margin-bottom: 2rem;
+  color: #f0f0f0;
+}
+
+.hero-btn {
+  display: inline-block;
+  background: #d7a04b;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 14px 28px;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+}
+
+.hero-btn:hover {
+  background: #b8853c;
+  transform: translateY(-2px);
+}
+.bnb-booking {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 40px;
+  margin: 60px auto;
+  max-width: 1500px;
+}
+
+.booking-info {
+  flex: 1;
+  min-width: 250px;
+}
+
+.booking-info h2 {
+  font-size: 1.8rem;
+  color: #333;
+  margin-bottom: 15px;
+}
+
+.booking-btn {
+  display: inline-block;
+  background-color: #0071c2;
+  color: #fff;
+  font-weight: bold;
+  text-decoration: none;
+  padding: 12px 20px;
+  border-radius: 6px;
+  transition: background 0.3s;
+}
+
+.booking-btn:hover {
+  background-color: #005fa3;
+}
+
+.booking-slider {
+  flex: 2;
+  min-width: 300px;
+}
+
+#zaal {
+  height: min(36vw,540px);
+  background-position: center;
+
+}
+
+#terras {
+  height: min(36vw,540px);
+  background-position: center;
+
+}
+
+/* GALLERY */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.gallery__item { display: block; border-radius: 12px; overflow: hidden; }
+.gallery__item img { width: 100%; height: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; }
+
+/* Lightbox */
+.lightbox[aria-hidden="true"] { display: none; }
+.lightbox {
+  position: fixed; inset: 0; background: rgba(0,0,0,.8);
+  display: grid; place-items: center; z-index: 1000; padding: 24px;
+}
+.lightbox img { max-width: min(100%, 1100px); max-height: 85vh; border-radius: 12px; }
+.lightbox__close {
+  position: absolute; top: 16px; right: 16px;
+  width: 42px; height: 42px; border-radius: 50%;
+  background: #fff; border: 0; font-size: 24px; cursor: pointer;
+}
+
+/* MAP */
+.map-embed { border-radius: 12px; overflow: hidden; box-shadow: 0 6px 24px rgba(0,0,0,.15); }
+.map-embed iframe { width: 100%; height: 320px; border: 0; }
+
+/* CONTACT CARDS */
+.contact-cards { display: grid; gap: 12px; margin-top: 12px; }
+.contact-card { background: var(--panel, #f6f6f6); padding: 12px 14px; border-radius: 12px; }
+
+/* REVIEWS */
+.reviews { position: relative; min-height: 140px; }
+.review { display: none; background: var(--panel, #f9f9f9); padding: 16px; border-radius: 12px; }
+.review blockquote { margin: 6px 0 8px; }
+.stars { letter-spacing: 2px; }
+.review-nav { display: flex; gap: 8px; margin-top: 10px; }
+
+/* NEWSLETTER & SOCIALS */
+.hp { display:none; }
+.socials { display: flex; gap: 12px; flex-wrap: wrap; }
+.social { display:inline-block; padding: 10px 14px; border-radius: 999px; background: #ececec; text-decoration: none; }
+
+
+
+/* --- FOOTER STRUCTUUR --- */
+.footer {
+  width: 100%;
+  background: var(--footer-bg, #f7f7f7);
+  color: var(--footer-text, #222);
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+  padding: 24px 0;
+}
+
+/* Binnenste container */
+.footer-inner {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Linkerkant */
+.footer-left {
+  flex: 1 1 auto;
+  min-width: 200px;
+}
+
+/* Rechterkant — staat helemaal rechts */
+.footer-right {
+  margin-left: auto;
+  text-align: right;
+  min-width: 200px;
+}
+
+/* Titel boven socials */
+.footer-right h3 {
+  margin-bottom: 8px;
+  font-size: 1.1em;
+}
+
+/* Social-knoppenrij */
+.footer .socials {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+/* Social-knopstijl */
+.footer .social {
+  background: #ececec;
+  color: #333;
+  text-decoration: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  transition: background 0.2s ease;
+}
+
+.footer .social:hover {
+  background: #d4d4d4;
+}
+
+/* Responsief gedrag op mobiel */
+@media (max-width: 640px) {
+  .footer-inner {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .footer-right {
+    margin-left: 0;
+    text-align: center;
+  }
+
+  .footer .socials {
+    justify-content: center;
+  }
+}
+
+
+/* Vol (0 plekken) */
+.slot.is-disabled {
+  background: #ccc !important;
+  color: #666 !important;
+  border-color: #aaa !important;
+}
+
+/* Bijna vol (<=10) */
+.slot.is-almost-full {
+  background: #ffb347 !important; /* oranje */
+  color: #000 !important;
+  border-color: #ff9800 !important;
+}
+
+/* Medium vol (<=15) */
+.slot.is-medium {
+  background: #ffe08a !important; /* geel */
+  color: #000 !important;
+  border-color: #f5d142 !important;
+}
+
+
+.review {
+  min-width: 100%;
+  transition: transform 0.3s ease;
+}
+
+.review-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  vertical-align: middle;
+  margin-right: 8px;
+}
+
+/* GRID */
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+/* Kaarten van gerechten */
+.menu-card {
+  background: #f7f7f7;        /* ✔ achtergrondkleur terug */
+  border-radius: 12px;
+  padding: 0;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  display: flex;
+  flex-direction: column;
+}
+
+/* Afbeelding */
+.menu-card__media img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  display: block;
+}
+
+.menu-card__placeholder {
+  height: 160px;
+  background: #ddd;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #666;
+}
+
+/* Tekstblok */
+.menu-card__body {
+  padding: 16px;
+}
+
+.menu-card__body h3 {
+  margin: 0 0 8px;
+}
+
+.menu-card__body p {
+  margin: 0 0 12px;
+}
+
+/* Prijs */
+.menu-card__meta .price {
+  font-weight: 700;
+  color: #b8860b;
+  font-size: 1.2rem;
+}
+
+.hours table {
+  width: 100%;
+}
+.menu-card__media {
+  display: none !important;
+}
+
+.menu-card__placeholder {
+  display: none !important;
+}
+#eventsList {
+  display: grid !important;
+  gap: 16px;
+  grid-template-columns: 1fr; /* JS verandert dit */
+}
+
+/* Event blok */
+.event-item {
+  background: #f7f7f7;
+  padding: 14px 16px;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.12);
+}
+
+/* Mobiel altijd 1 kolom */
+@media (max-width: 600px) {
+  #eventsList {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+
+/* Nieuwe box voor iframe + tekst */
+.order-box {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  background: #f8f8f8;       /* zelfde lichte achtergrond als de tabel */
+  border-radius: 8px;        /* zelfde afronding */
+  width: 100%;               /* exact even breed als openingstijden */
+  box-sizing: border-box;
+  text-align: center;
+}
+
+/* Iframe netjes schalen binnen dezelfde breedte */
+.order-box .order-iframe {
+  width: 100%;
+  height: 180px;
+  border: none;
+  max-width: 260px;          /* zodat hij niet TE breed uitsmeert op desktop */
+  margin: 0 auto;
+  display: block;
+}
+
+.order-box p {
+  margin-top: 0.8rem;
+  font-size: 0.95rem;
+}
+
+
+
+/* Responsief (onder elkaar op mobiel) */
+@media (max-width: 768px) {
+  .bnb-booking {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .booking-info {
+    text-align: center;
+  }
+}
+

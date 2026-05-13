@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Eetcafé Punt</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css"
+/>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header__inner container">
+      <div class="logo">
+        <!-- Vervang pad naar jouw logo -->
+        <img src="assets/logo.jpg" alt="Eetcafé Punt" />
+        <strong>Eetcafé Punt</strong>
+      </div>
+      <nav class="tabs" aria-label="Hoofdmenu">
+        <a class="tab is-active" href="#kaart">Kaart</a>
+		<a class="tab" href="#BnB">B&B</a>
+        <a class="tab" href="#events">Agenda</a>
+        <a class="tab" href="#reserveren">Reserveren</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Banner 1 -->
+<!-- ===== Hero Banner ===== -->
+<section id="hero" class="hero-section">
+  <div class="hero-overlay"></div>
+
+  <div class="hero-content">
+    <h1>Welkom bij Eetcafé Punt</h1>
+    <p class="hero-text">
+     het bruine café van Roelofarendsveen met feestzaal, biljarts en B&B. Geniet van lekker eten, goede borrels en live Formule 1 & voetbal op groot scherm, op vrijwel elk moment van de dag!
+    </p>
+
+    <a href="#kaart" class="hero-btn">Bekijk onze kaart</a>
+  </div>
+</section>
+
+
+
+  <!-- KAART -->
+	<section class="container" id="kaart">
+	  <h2>Onze kaart</h2>
+	  <div class="tabs mt-3" id="menuTabs">
+		<button class="tab" data-cat="lunch" type="button">Lunch</button>
+		<button class="tab" data-cat="voor" type="button">Voorgerechten</button>
+		<button class="tab is-active" data-cat="hoofd" type="button">Hoofdgerechten</button>
+		<button class="tab" data-cat="na" type="button">Nagerechten</button>
+		<button class="tab" data-cat="borrel" type="button">Borrel</button>
+	  </div>
+
+	  <!-- HIER renderen we met JS -->
+	  <div id="menuGrid" class="menu-grid mt-3"></div>
+	</section>
+
+
+  <!-- Banner 2 -->  
+   <section class="banner" id="terras" style="background-image:url('assets/Terras.jpeg')">
+    <div class="banner__overlay">
+      <h2>Overnachten in onze B&B</h2>
+    </div>
+  </section>
+
+<section class="bnb-booking container" id="BnB">
+  <div class="booking-info">
+    <h2>Overnachten bij Eetcafé Punt</h2>
+    <p>
+      Eetcafé Punt in Roelofarendsveen biedt accommodatie met uitzicht op de stad, een tuin, een terras, een restaurant en een bar. 
+      De bed & breakfast beschikt over zowel gratis WiFi als privéparkeren.
+    </p>
+    <a href="https://www.booking.com/hotel/nl/eetcafe-punt.html" target="_blank" class="booking-btn">
+      Boek je overnachting via Booking.com
+    </a>
+  </div>
+
+  <div class="booking-slider">
+    <div class="bnb-slider">
+      <button class="bnb-slide-btn prev" aria-label="Vorige">‹</button>
+
+      <div class="bnb-viewport">
+        <!-- DIT vult je JS -->
+        <div class="bnb-slides"></div>
+      </div>
+
+      <button class="bnb-slide-btn next" aria-label="Volgende">›</button>
+
+      <div class="bnb-dots"></div>
+    </div>
+  </div>
+</section>
+
+ <!-- Banner 3 -->
+		  <section class="banner" id="zaal" style="background-image:url('assets/Zaal.jpeg')">
+    <div class="banner__overlay">
+      <h2>Feestzaal & Biljarts</h2>
+    </div>
+  </section>
+
+
+  <!-- EVENTS -->
+  <section id="events" class="container">
+  <h2>Agenda</h2>
+  <div id="eventsList" class="events-list"></div>
+
+</section>
+<!-- RESERVEREN -->
+<section class="container" id="reserveren">
+  <div class="split">
+
+    <!-- LINKER KOLOM (FORM) -->
+    <div>
+      <h2>Reserveer</h2>
+      <form id="resForm" class="form mt-3">
+
+        <div class="split" style="grid-template-columns:1fr 1fr">
+          <label>Naam
+            <input class="input" id="resName" name="name" required />
+          </label>
+          <label>E-mail
+            <input class="input" type="email" id="resEmail" name="email" />
+          </label>
+        </div>
+
+        <div class="split" style="grid-template-columns:1fr 1fr">
+          <label>Datum
+            <input class="input" type="date" id="date" name="date" required />
+          </label>
+
+          <label>Personen
+            <select class="input" id="people" name="people" required>
+              <option value="">Kies…</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+              <option value="6">6</option>
+              <option value="7">7+</option>
+            </select>
+          </label>
+        </div>
+
+        <div>
+          <div class="tabs" role="tablist" aria-label="Sessie">
+            <button type="button" class="tab is-active" id="tabLunch" data-session="lunch" aria-selected="true">Lunch</button>
+            <button type="button" class="tab" id="tabDiner" data-session="diner" aria-selected="false">Diner</button>
+          </div>
+          <small class="muted">Lunch: 12:00–16:15. Diner: 16:30–21:00. Blokken van 15 min.</small>
+        </div>
+
+        <div class="mt-2">
+          <label>Kies een tijd</label>
+          <div id="slots" class="slots mt-2" aria-live="polite"></div>
+          <input type="hidden" name="time" id="time" required />
+          <p class="muted" id="timeHelp"></p>
+        </div>
+
+        <label>Telefoon
+          <input class="input" id="resPhone" name="phone" required />
+        </label>
+
+        <label>Opmerking
+          <textarea class="input" id="resNotes" name="notes" rows="3"></textarea>
+        </label>
+
+        <button class="btn btn--primary" type="submit">Verstuur reservering</button>
+        <p class="muted" id="resHelp"></p>
+      </form>
+    </div>
+    <!-- EINDE LINKER KOLOM -->
+
+
+    <!-- RECHTER KOLOM (OPENINGSTIJDEN + BESTELKNOP) -->
+    <div>
+      <h2>Openingstijden</h2>
+      <div class="hours mt-3">
+        <table>
+          <tbody>
+            <tr><th>Maandag</th><td>12:00 – 23:00</td></tr>
+            <tr><th>Dinsdag</th><td>12:00 – 23:00</td></tr>
+            <tr><th>Woensdag</th><td class="closed">Gesloten</td></tr>
+            <tr><th>Donderdag</th><td>10:00 – 23:00</td></tr>
+            <tr><th>Vrijdag</th><td>12:00 – 02:00</td></tr>
+            <tr><th>Zaterdag</th><td>12:00 – 02:00</td></tr>
+            <tr><th>Zondag</th><td>12:00 – 23:00</td></tr>
+          </tbody>
+        </table>
+
+        <div class="order-box">
+          <iframe 
+            src="https://order-now-toolkit.takeaway.com/widgets/button?restId=9816766&language=nl&vertical"
+            class="order-iframe"
+            scrolling="no"
+            frameborder="0">
+          </iframe>
+
+          <p>Of bel naar +071 889 4661</p>
+        </div>
+
+      </div>
+    </div>
+    <!-- EINDE RECHTER KOLOM -->
+
+  </div> <!-- EINDE .split -->
+</section>
+
+
+<!-- 7. FOTO'S & SFEER -->
+<section class="container" id="sfeer">
+  <h2>Foto’s & sfeer</h2>
+  <p class="muted">Een kijkje binnen: café, zaal, borrel & events.</p>
+
+  <div class="gallery mt-3" id="gallery">
+    <!-- Vervang/voeg jouw bestanden in assets/gallery/ -->
+    <a href="assets/gallery/1.jpg" class="gallery__item"><img src="assets/gallery/1.jpg" alt="Sfeerbeeld 1"></a>
+    <a href="assets/gallery/2.jpg" class="gallery__item"><img src="assets/gallery/2.jpg" alt="Sfeerbeeld 2"></a>
+    <a href="assets/gallery/3.jpeg" class="gallery__item"><img src="assets/gallery/3.jpeg" alt="Sfeerbeeld 3"></a>
+    <!--
+    <a href="assets/gallery/4.jpg" class="gallery__item"><img src="assets/gallery/4.jpg" alt="Sfeerbeeld 4"></a>
+    <a href="assets/gallery/5.jpg" class="gallery__item"><img src="assets/gallery/5.jpg" alt="Sfeerbeeld 5"></a>
+    <a href="assets/gallery/6.jpg" class="gallery__item"><img src="assets/gallery/6.jpg" alt="Sfeerbeeld 6"></a>
+    -->
+  </div>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <button class="lightbox__close" id="lbClose" aria-label="Sluiten">×</button>
+    <img id="lbImg" alt="">
+  </div>
+</section>
+
+<!-- 8. CONTACT & ROUTE -->
+<section class="container" id="contact">
+  <h2>Contact & route</h2>
+  <div class="split mt-3" style="grid-template-columns:1fr 1fr">
+    <div>
+      <h3>Eetcafé Punt</h3>
+      <p>
+        Langeweg 2, 2371 EG Roelofarendsveen<br>
+        <a href="tel:+31713411434" class="link">Bel ons</a> ·
+        <a href="mailto:eetcafepunt@gmail.nl" class="link">Mail</a> ·
+        <a class="link" target="_blank"
+           href="https://www.google.com/maps/dir/?api=1&destination=Langeweg%202%2C%202371%20EG%20Roelofarendsveen">Route</a>
+      </p>
+      <p class="muted">Parkeren voor de deur • Bushalte op loopafstand</p>
+      <div class="contact-cards">
+        <div class="contact-card"><strong>Reserveren</strong><br> Snel geregeld via het formulier hierboven.</div>
+        <div class="contact-card"><strong>Zaal & B&B</strong><br> Informeer naar opties en beschikbaarheid.</div>
+      </div>
+    </div>
+    <div>
+      <div class="map-embed">
+        <iframe
+          title="Route naar Eetcafé Punt"
+          src="https://www.google.com/maps?q=Langeweg%202%2C%202371%20EG%20Roelofarendsveen&output=embed"
+          loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-left">
+      <p>© 2025 Eetcafé Punt · Langeweg 2 · Roelofarendsveen</p>
+    </div>
+
+    <div class="footer-right">
+      <h3>Volg ons</h3>
+      <div class="socials">
+        <a class="social" target="_blank" href="https://www.facebook.com/Eetcafepunt/?locale=nl_NL">Facebook</a>
+        <a class="social" target="_blank" href="https://www.instagram.com/eetcafepunt/">Instagram</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+  <script>
+      window.RES_API_BASE="https://eetcafepunt.onrender.com";
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
